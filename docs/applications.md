@@ -24,7 +24,9 @@ Haplogroup distributions can also highlight centromere lineages associated with 
 
 ascairn can also be used in disease cohorts when short-read tumor and matched normal data are available. In the ascairn study, normal samples from oligodendroglioma cases with 1p/19q co-deletion were typed to infer chromosome 1 and chromosome 19 centromere haplogroups and proxy haplotypes. Rare k-mers specific to the two inferred proxy haplotypes were then used to track allele-specific copy-number shifts in tumor data.
 
-This analysis helped map rearrangement breakpoints to active alpha satellite HOR arrays and linked centromere haplotype structure to rearrangement susceptibility. This is an application built on top of ascairn's haplogroup and proxy haplotype assignments, rather than a separate default command in the core CLI.
+This analysis helped map rearrangement breakpoints to active alpha satellite HOR arrays and linked centromere haplotype structure to rearrangement susceptibility.
+
+The per-marker tumor/normal comparison on the proxy haplotypes is available as the `somatic_cna` command. See the [somatic CNA tutorial](somatic_cna_tutorial.md) for a complete tumor/normal walkthrough on the HG008 cell line.
 
 ## Centromere size estimation
 
