@@ -29,30 +29,25 @@ A centromere haplogroup (aHOR-HG) is a group of aHOR-haps of one chromosome that
 
 Haplogroups are chromosome-specific: a chromosome 1 haplogroup and a chromosome 19 haplogroup describe different centromeres and should not be read as one genome-wide ancestry label.
 
-Although haplogroups are defined only from k-mer profiles, many of them correspond to structural features. Examples from the ascairn study:
+Although haplogroups are defined only from k-mer profiles, many of them correspond to structural features. Examples from the ascairn study are listed below; names such as D1Z7 are the locus names of the aHOR arrays.
 
 ### Structural variants
 
-- chromosome 1 (D1Z7): haplogroups with a large inversion
-- chromosome 19 (D19Z3): haplogroups with an insertion of inactive alpha satellite HOR sequence
+- D1Z7 (chromosome 1): haplogroups with a large inversion
+- D19Z3 (chromosome 19): haplogroups with an insertion of inactive alpha satellite HOR sequence
 
 <div align="center">
-  <img src="../image/Figure2AB.png" alt="Chromosome 1 D1Z7 and chromosome 19 D19Z3 rare k-mer heatmaps and haplogroup structures" width="900">
-  <p><em>Rare k-mer profiles of chromosome 1 (D1Z7) and chromosome 19 (D19Z3) aHOR-haps, grouped by haplogroup, with the structure of each aHOR-hap alongside.</em></p>
+  <img src="../image/Figure2AB.png" alt="D1Z7 (chromosome 1) and D19Z3 (chromosome 19) rare k-mer heatmaps and haplogroup structures" width="900">
+  <p><em>Rare k-mer profiles of D1Z7 (chromosome 1) and D19Z3 (chromosome 19) aHOR-haps, grouped by haplogroup, with the structure of each aHOR-hap alongside.</em></p>
 </div>
 
 ### HOR patterns
 
-- chromosome 17 (D17Z1): a 13-mer HOR versus two distinct 16-mer HORs
-- chromosome 7 (D7Z1): an atypical 12-mer HOR (C7-aHOR-HG 4) in a 6-mer-dominant array
-- chromosome 11 (D11Z1): an atypical 6-mer HOR (C11-aHOR-HGs 6 and 7) in a 5-mer-dominant array
+- D17Z1 (chromosome 17): a 13-mer HOR versus two distinct 16-mer HORs
+- D7Z1 (chromosome 7): an atypical 12-mer HOR (C7-aHOR-HG 4) in a 6-mer-dominant array
+- D11Z1 (chromosome 11): an atypical 6-mer HOR (C11-aHOR-HGs 6 and 7) in a 5-mer-dominant array
 
 <div align="center">
   <img src="../image/FigureS2D.png" alt="HOR monomer composition profiles across chromosomes" width="900">
   <p><em>HOR monomer composition along aHOR-haps. Each row is one aHOR-hap, colored by HOR monomer type.</em></p>
 </div>
-
-## In the ascairn output
-
-- `Cluster_1` and `Cluster_2` are the haplogroups of the two haplotypes. Male chrX and chrY have a single haplotype.
-- `Haplotype_1` and `Haplotype_2` are the proxy aHOR-haps: the panel haplotypes whose rare k-mer profiles best explain the reads.
