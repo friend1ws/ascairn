@@ -27,8 +27,6 @@ A centromere haplogroup (aHOR-HG) is a group of aHOR-haps of one chromosome that
   <img src="../image/categorization_overview.png" alt="Rare k-mer based classification of centromere haplotypes" width="750">
 </div>
 
-Haplogroups are chromosome-specific: a chromosome 1 haplogroup and a chromosome 19 haplogroup describe different centromeres and should not be read as one genome-wide ancestry label.
-
 Although haplogroups are defined only from k-mer profiles, many of them correspond to structural features. Examples from the ascairn study are listed below; names such as D1Z7 are the locus names of the aHOR arrays.
 
 ### Structural variants
