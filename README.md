@@ -20,13 +20,13 @@ It does this by counting rare k-mers in the reads aligned to centromeres. The in
 
 ## Background
 
-The active alpha satellite HOR array (aHOR array) of each centromere varies widely among individuals, but it is too long and repetitive to analyze directly with short reads. Rare k-mers that differ among the assembled centromere haplotypes (aHOR-haps) of a reference panel can still be counted in short reads, and ascairn fits these counts with a probabilistic model.
+The active alpha satellite HOR array (aHOR array) of each centromere varies widely among individuals, but it is too long and repetitive to analyze directly with short reads.
+
+We found that rare k-mers work like SNPs for centromeres: they are markers that separate centromere lineages ([Shiraishi et al., Cell, 2026](https://doi.org/10.1016/j.cell.2026.08.053)). Rare k-mers can also be observed in short reads, so the large amount of short-read data that already exists can be used to study centromeres. ascairn counts the rare k-mers of a reference panel of assembled centromere haplotypes (aHOR-haps) in the reads and fits these counts with a probabilistic model.
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/friend1ws/ascairn/main/image/ascairn_workflow.png" alt="Overview of the ascairn workflow" width="600">
 </div>
-
-The results depend on sequencing depth, alignment quality, and whether the reference panel contains aHOR-haps related to those of the sample.
 
 - [Centromere haplogroups](docs/centromere_haplogroups.md): what aHOR-haps and aHOR-HGs are
 - [Applications](docs/applications.md): population analysis, cancer rearrangements, and centromere size estimation
@@ -53,7 +53,12 @@ pip install ascairn
 ```bash
 git clone https://github.com/friend1ws/ascairn_resource.git
 ```
-   Each directory under `ascairn_resource/resource/panel/` is a reference panel; pass one to `--resource_dir`. The examples below use the stable panel, `ascairn_paper_2025`, and assume `ascairn_resource/` is in the current directory. File formats are described in the [ascairn_resource README](https://github.com/friend1ws/ascairn_resource).
+   Each directory under `ascairn_resource/resource/panel/` is a reference panel; pass one to `--resource_dir`. There are two main choices:
+
+   - `ascairn_paper_2025`: the stable panel, used in the publication (230 haplotypes from 116 individuals)
+   - `ascairn_HPRCv2_HGSVCp3_2026`: a beta panel that contains many more centromere sequences (576 haplotypes from 289 individuals)
+
+   The examples below use `ascairn_paper_2025` and assume `ascairn_resource/` is in the current directory. The panels and their file formats are described in the [ascairn_resource README](https://github.com/friend1ws/ascairn_resource).
 
 ## Quick Start
 
