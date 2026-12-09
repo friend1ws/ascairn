@@ -9,7 +9,7 @@
 [![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 ![CI](https://github.com/friend1ws/ascairn/actions/workflows/python-test.yml/badge.svg)
 
-`ascairn` (alpha-satellite cairn) characterizes human centromeres from short-read whole-genome sequencing data. It works even at 1x coverage.
+`ascairn` (alpha-satellite cairn) characterizes human centromeres, more specifically their active alpha satellite higher-order repeat (HOR) arrays, from short-read whole-genome sequencing data. It works even at 1x coverage.
 
 For each chromosome, ascairn reports:
 
@@ -20,7 +20,7 @@ It does this by counting rare k-mers in the reads aligned to centromeres. The in
 
 ## Background
 
-The active alpha satellite HOR array (aHOR array) of each centromere varies widely among individuals, but it is too long and repetitive to analyze directly with short reads. ascairn instead counts rare k-mers from a reference panel of assembled centromere haplotypes (aHOR-haps) in the reads, and uses a probabilistic model to find the most likely pair of haplogroups (aHOR-HGs) and proxy aHOR-haps for each chromosome.
+The active alpha satellite HOR array (aHOR array) of each centromere varies widely among individuals, but it is too long and repetitive to analyze directly with short reads. Rare k-mers that differ among the assembled centromere haplotypes (aHOR-haps) of a reference panel can still be counted in short reads, and ascairn fits these counts with a probabilistic model.
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/friend1ws/ascairn/main/image/ascairn_workflow.png" alt="Overview of the ascairn workflow" width="600">
@@ -33,17 +33,11 @@ The results depend on sequencing depth, alignment quality, and whether the refer
 
 ## Prerequisites
 
-### Software
 - [samtools](https://github.com/samtools/samtools)
 - [Jellyfish](https://github.com/gmarcais/Jellyfish)
 - [mosdepth](https://github.com/brentp/mosdepth)
 
-### Python packages
-- click
-- scipy
-- polars
-- numpy
-- matplotlib (optional; required only for the `somatic_cna` plot)
+The Python dependencies are installed automatically by `pip`.
 
 ## Installation
 
@@ -141,7 +135,7 @@ Runs the full workflow (`check_depth` → `kmer_count` → `cen_type` for all ch
 The workflow consists of three commands that are normally run in order.
 You can run them individually for more control.
 
-### `check_depth`
+#### `check_depth`
 
 Checks sequence coverage in a reference region (chr22 long arm) and determines biological sex by comparing chrX coverage.
 
@@ -163,7 +157,7 @@ ChrX region file: ascairn_resource/resource/common/chrX_short_arm_hg38.bed
 ChrX coverage: 18.0
 ```
 
-### `kmer_count`
+#### `kmer_count`
 
 Extracts reads aligned to alpha satellite regions and counts occurrences of predefined rare k-mers.
 
@@ -178,7 +172,7 @@ ascairn kmer_count \
 
 **Output** (`output/NA12877.kmer_count.txt`): a two-column TSV with k-mer sequences and their counts.
 
-### `cen_type`
+#### `cen_type`
 
 Identifies the most likely aHOR-HG pair and proxy aHOR-hap pair for one chromosome. Requires the depth file from `check_depth` output.
 
@@ -193,21 +187,23 @@ ascairn cen_type \
 
 For chrX and chrY in male samples, add the `--single_hap` option (`type_all` handles this automatically based on `check_depth` output).
 
+To restrict the proxy aHOR-haps to a subset of the panel, pass a file of haplotype names (one per line) with `--hap_candidates`.
+
 For diploid chromosomes, the best haplotype pair is found by a beam search, which is much faster than testing every pair and gives a nearly identical result. Pass `--exhaustive` to test every pair instead (`type_all` always uses the beam search).
 
 **Output files** (using `output/NA12877.chr22` as the output prefix):
 
 | File | Description |
 |------|-------------|
-| `*.cen_type.txt` | Best aHOR-HG pair, proxy aHOR-hap pair, and hap_info annotations (e.g., Contig_len) |
-| `*.cluster.hap_pair.txt` | Ranked cluster pairs with log-likelihoods. The first data row is the best pair. |
-| `*.haplotype.hap_pair.txt` | Ranked haplotype pairs with log-likelihoods. The first data row is the best pair. |
-| `*.cluster.marker_prob.txt` | Per-marker copy number probabilities used for cluster assignment |
-| `*.haplotype.marker_prob.txt` | Per-marker copy number probabilities used for haplotype assignment |
+| `*.cen_type.txt` | Best aHOR-HG pair and proxy aHOR-hap pair: the same columns as `cen_type_all.txt` without `Chr`. Extra columns of `hap_info.txt` (e.g., `Contig_len`) are appended with `_1`/`_2` suffixes |
+| `*.cluster.hap_pair.txt` | aHOR-HG pairs ranked by log-likelihood (`Cluster1`, `Cluster2`, `Loglikelihood`); the first row is the best pair |
+| `*.haplotype.hap_pair.txt` | Candidate proxy aHOR-hap pairs ranked by log-likelihood (`Haplotype1`, `Haplotype2`, `Loglikelihood`); the first row is the best pair |
+| `*.cluster.marker_prob.txt` | Per-marker copy number probabilities used for the aHOR-HG assignment |
+| `*.haplotype.marker_prob.txt` | Per-marker copy number probabilities used for the proxy aHOR-hap assignment |
 
 ### `somatic_cna`
 
-Builds a per-marker somatic CNA table for one centromere by pairing tumor and normal rare k-mer counts on the proxy haplotypes inferred from the normal sample. Each marker that the normal `cen_type` confidently assigned to one proxy haplotype is placed at its position on that haplotype (from the panel `kmer_info`), and its tumor/normal count ratio is reported.
+Compares tumor and normal rare k-mer counts along the two proxy aHOR-haps of one centromere, to detect somatic copy-number changes. It uses the `*.haplotype.marker_prob.txt` file written by `cen_type` for the normal sample.
 
 ```bash
 ascairn somatic_cna \
@@ -219,35 +215,13 @@ ascairn somatic_cna \
     -o output_prefix
 ```
 
-**Output**: `<output_prefix>.somatic_cna.txt`, a TSV with columns `Marker`, `Hap_pos` (position on the proxy haplotype), `Haplotype` (1 or 2), `Normal_count`, `Tumor_count`, and `Ratio` (`Tumor_count / Normal_count`, or `NA` when `Normal_count` is 0). If matplotlib is installed (`pip install ascairn[plot]`), a per-bin ratio boxplot is also written to `<output_prefix>.somatic_cna.pdf`; `--hap_info` (optional) adds the aHOR-HG to the plot titles.
+**Output**: `<output_prefix>.somatic_cna.txt`, a per-marker table with the tumor/normal count ratio (`Tumor_count / Normal_count`; `NA` when `Normal_count` is 0), and `<output_prefix>.somatic_cna.pdf` if matplotlib is installed. `--hap_info` is optional and adds the aHOR-HG to the plot titles.
 
-See the [somatic CNA tutorial](docs/somatic_cna_tutorial.md) for a complete tumor/normal walkthrough on the HG008 cell line.
-
-## Output Format
-
-### `cen_type_all.txt`
-
-The main result file, written by `type_all`. See the example in [Quick Start](#2-check-the-results). Any extra columns in `hap_info.txt` are appended with `_1`/`_2` suffixes (e.g., `Contig_len_1`, `Contig_len_2`). For chrX and chrY in males, the `_2` columns are `NA`.
-
-### Per-chromosome `cen_type.txt`
-
-Each `cen_type` run produces a `*.cen_type.txt` file with the same columns as above (without the `Chr` column). The `cen_type_all.txt` file is the concatenation of these per-chromosome files. When run through `type_all`, the per-chromosome files are kept only with `--debug`.
-
-### Cluster and haplotype pair files
-
-These files (written by `cen_type`; kept by `type_all` only with `--debug`) list all candidate pairs ranked by log-likelihood (higher = better fit):
-
-| Column | Description |
-|--------|-------------|
-| Cluster1 / Haplotype1 | First member of the pair |
-| Cluster2 / Haplotype2 | Second member of the pair |
-| Loglikelihood | Log-likelihood of the pair given the observed k-mer counts |
+See the [somatic CNA tutorial](docs/somatic_cna_tutorial.md) for the output columns and a complete tumor/normal walkthrough on the HG008 cell line.
 
 ## Performance
 
-We evaluated ascairn using leave-one-individual-out cross-validation on the reference panel: for each individual, both parental aHOR-haps were removed from the panel, and the resulting model was used to infer the haplogroup pair from the individual's short-read WGS data. To assess robustness to sequencing depth, each sample was downsampled to 1–30x coverage.
-
-The figures below show haplogroup pair assignment accuracy for each chromosome at various downsampled coverages, for short-read WGS data aligned to GRCh38 (upper) and CHM13 v2.0 (lower):
+We evaluated ascairn v0.4.0 with the `ascairn_paper_2025` panel by leave-one-individual-out cross-validation on 108 individuals in the panel. For each individual, both aHOR-haps were removed from the panel, and the haplogroup pair was inferred from the individual's short-read WGS data, downsampled to 1–30x coverage. The figures show the accuracy of the haplogroup pair for each chromosome.
 
 **GRCh38-aligned data:**
 
@@ -261,7 +235,9 @@ The figures below show haplogroup pair assignment accuracy for each chromosome a
   <img src="https://raw.githubusercontent.com/friend1ws/ascairn/main/image/cluster_match.heatmap.labeled.chm13.v040.png" alt="Accuracy on CHM13-aligned data" width="750">
 </div>
 
-Accuracy is generally high (>90%) for most chromosomes even at 1x coverage, with slightly better performance for GRCh38-aligned data compared to CHM13. The probabilistic model has since been refined beyond the original publication, further improving accuracy especially at low coverage. See [Shiraishi et al., Cell, 2026](https://doi.org/10.1016/j.cell.2026.08.053) for experimental details.
+Accuracy exceeds 90% for most chromosomes even at 1x coverage. GRCh38- and CHM13-aligned data give similar results, except for chromosomes 3 and 13, where CHM13-aligned data is less accurate. The number of individuals that can be evaluated differs by chromosome (from 2 for chromosome 3 to 68 for chromosome X in the GRCh38 evaluation), so the values for chromosomes with few individuals, such as chromosome 3, are imprecise.
+
+The publication used [v0.1.0b6](https://github.com/friend1ws/ascairn/tree/v0.1.0b6); the probabilistic model has been refined since then, and accuracy has improved, especially at low coverage. See [Shiraishi et al., Cell, 2026](https://doi.org/10.1016/j.cell.2026.08.053) for experimental details.
 
 ## Citation
 

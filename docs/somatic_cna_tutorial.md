@@ -21,9 +21,6 @@ writes the TSV and skips the plot.
 pip install ascairn[plot]
 ```
 
-The BAMs are read directly from S3 by samtools, so samtools must be built with
-S3 support.
-
 Clone the reference panel ([ascairn_resource](https://github.com/friend1ws/ascairn_resource)):
 
 ```bash
@@ -42,7 +39,7 @@ samtools faidx ${REF}
 ```
 
 The tumor and normal BAMs are read directly from the GIAB S3 bucket, so no
-download is needed:
+download is needed (this requires samtools built with S3 support):
 
 ```bash
 S3=s3://giab/data_somatic/HG008/Liss_lab/Element_AVITI_20240626
