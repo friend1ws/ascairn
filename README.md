@@ -10,7 +10,7 @@
 ![CI](https://github.com/friend1ws/ascairn/actions/workflows/python-test.yml/badge.svg)
 
 `ascairn` (alpha-satellite cairn) is software for estimating centromere variation from short-read sequencing data using rare k-mers within centromere sequences, even at coverage as low as 1x.
-For each chromosome, ascairn identifies the most likely pair of active alpha satellite higher-order repeat (HOR) haplogroups and the nearest proxy haplotypes from a reference panel ([Shiraishi et al., bioRxiv, 2025](https://doi.org/10.1101/2025.07.26.666712)).
+For each chromosome, ascairn identifies the most likely pair of active alpha satellite higher-order repeat (HOR) haplogroups and the nearest proxy haplotypes from a reference panel ([Shiraishi et al., Cell, 2026](https://doi.org/10.1016/j.cell.2026.08.053)).
 
 ascairn accepts BAM/CRAM files aligned to either GRCh38 (hg38) or T2T-CHM13 (chm13). Centromere region BED files for each alignment reference are included in the resource repository.
 
@@ -404,7 +404,7 @@ The figures below show haplogroup pair assignment accuracy for each chromosome a
   <img src="https://raw.githubusercontent.com/friend1ws/ascairn/main/image/cluster_match.heatmap.labeled.chm13.v040.png" alt="Accuracy on CHM13-aligned data" width="750">
 </div>
 
-Accuracy is generally high (>90%) for most chromosomes even at 1x coverage, with slightly better performance for GRCh38-aligned data compared to CHM13. The probabilistic model has since been refined beyond the original publication, further improving accuracy especially at low coverage. See [Shiraishi et al., bioRxiv, 2025](https://doi.org/10.1101/2025.07.26.666712) for experimental details.
+Accuracy is generally high (>90%) for most chromosomes even at 1x coverage, with slightly better performance for GRCh38-aligned data compared to CHM13. The probabilistic model has since been refined beyond the original publication, further improving accuracy especially at low coverage. See [Shiraishi et al., Cell, 2026](https://doi.org/10.1016/j.cell.2026.08.053) for experimental details.
 
 ## Notes
 
@@ -414,4 +414,4 @@ Accuracy is generally high (>90%) for most chromosomes even at 1x coverage, with
 
 ## Citation
 
-Shiraishi Y, Ochi Y, Sugawa M, Sakamoto Y, Kimura K, Tsujimura T, Okada A, Okuda R, Namba S, Miyauchi T, Mateos RN, Suzuki H, Chiba K, Ito Y, Nakamura W, Ohka F, Motomura K, Yamamoto T, Kawai Y, Okada Y, Suzuki H, Kato M, Saito R, Garrison E, Logsdon GA, Ogawa S. Rare k-mers reveal centromere haplogroups underlying human diversity and cancer translocations. *bioRxiv*. 2025. doi: [10.1101/2025.07.26.666712](https://doi.org/10.1101/2025.07.26.666712)
+Shiraishi Y, Ochi Y, Sugawa M, Sakamoto Y, Kimura K, Tsujimura T, Okada A, Okuda R, Namba S, Hori T, Kobayashi Y, Miyauchi T, Mateos RN, Suzuki H, Chiba K, Ito Y, Nakamura W, Ohka F, Motomura K, Yamamoto T, Kawai Y, Okada Y, Suzuki H, Fukagawa T, Kato M, Saito R, Garrison E, Logsdon GA, Ogawa S. Rare k-mers reveal centromere haplogroups underlying human diversity and cancer translocations. *Cell*. 2026. doi: [10.1016/j.cell.2026.08.053](https://doi.org/10.1016/j.cell.2026.08.053)
