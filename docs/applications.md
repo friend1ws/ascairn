@@ -24,7 +24,21 @@ Haplogroup distributions can also highlight centromere lineages associated with 
 
 ascairn can also be used in disease cohorts when short-read tumor and matched normal data are available. In the ascairn study, normal samples from oligodendroglioma cases with 1p/19q co-deletion were typed to infer chromosome 1 and chromosome 19 centromere haplogroups and proxy haplotypes. Rare k-mers specific to the two inferred proxy haplotypes were then used to track allele-specific copy-number shifts in tumor data.
 
-This analysis helped map rearrangement breakpoints to active alpha satellite HOR arrays and linked centromere haplotype structure to rearrangement susceptibility. This is an application built on top of ascairn's haplogroup and proxy haplotype assignments, rather than a separate default command in the core CLI.
+This analysis helped map rearrangement breakpoints to active alpha satellite HOR arrays and linked centromere haplotype structure to rearrangement susceptibility.
+
+The per-marker tumor/normal comparison on the proxy haplotypes is available as the `somatic_cna` command. See the [somatic CNA tutorial](somatic_cna_tutorial.md) for a complete tumor/normal walkthrough on the HG008 cell line.
+
+## Centromere size estimation
+
+ascairn reports a proxy aHOR-hap for each of the two haplotypes of a sample, together with its size in the reference panel (`Contig_len_1` and `Contig_len_2` in `*.cen_type.txt`). These sizes can be used to estimate the aHOR-hap size for both haplotypes of a diploid genome from short-read data.
+
+The figure below compares the size of each proxy aHOR-hap with the true size of the corresponding aHOR-hap. It is based on a leave-one-individual-out cross-validation (both aHOR-haps of an individual were removed from the panel before typing that individual) of 280 individuals, using GRCh38-aligned data without downsampling and the `ascairn_HPRCv2_HGSVCp3_2026` panel (beta) from the [ascairn_resource repository](https://github.com/friend1ws/ascairn_resource).
+
+<div align="center">
+  <img src="../image/contig_len_pred_plot.HPRCv2_HGSVCp3_2026.hg38.v040.png" alt="Proxy versus true aHOR-hap size for each chromosome" width="850">
+</div>
+
+Proxy and true sizes are positively correlated on every chromosome (Pearson's r = 0.46–0.84, median 0.68). Point color shows the cosine distance between the rare k-mer profiles of the proxy and true aHOR-haps. Agreement is closer when the proxy is similar to the true aHOR-hap: for comparisons with a cosine distance of 0.3 or less (75% of all comparisons), the median r is 0.85. The proxy size is therefore an approximation whose quality depends on how well the reference panel represents the sample's haplotypes.
 
 ## Practical use cases
 
@@ -33,6 +47,7 @@ ascairn is useful when you want to:
 - compare centromere haplogroup profiles across many short-read WGS samples,
 - summarize chromosome-specific centromere variation across populations,
 - select proxy centromere haplotypes from a reference panel,
+- estimate the aHOR-hap size of both haplotypes from the proxy haplotypes,
 - investigate whether centromere haplogroups or proxy haplotypes are associated with downstream biological or clinical phenotypes.
 
 ascairn is not a replacement for long-read centromere assembly. Instead, it provides a scalable way to project short-read samples onto a reference panel of assembled centromere haplotypes.

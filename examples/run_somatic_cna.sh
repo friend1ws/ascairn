@@ -3,7 +3,8 @@
 # Companion to docs/somatic_cna_tutorial.md.
 #
 # Prerequisites:
-#   pip install ascairn[s3,plot]       # boto3 (S3 BAM access) + matplotlib (PDF)
+#   pip install ascairn[plot]          # matplotlib (PDF)
+#   samtools built with S3 support     # the BAMs are read directly from S3
 
 set -eu
 

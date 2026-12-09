@@ -14,12 +14,15 @@ shows a ratio dropping toward 0; a gain shows a ratio above 1.
 
 ## Prerequisites
 
-Install ascairn with the S3 and plotting extras (S3 to read the BAMs, matplotlib
-for the PDF — without it the command still writes the TSV and just skips the plot):
+Install ascairn with the plotting extra (matplotlib for the PDF — without it the
+command still writes the TSV and just skips the plot):
 
 ```bash
-pip install ascairn[s3,plot]
+pip install ascairn[plot]
 ```
+
+The BAMs are read directly from S3 by samtools, so samtools must be built with
+S3 support.
 
 Clone the reference panel ([ascairn_resource](https://github.com/friend1ws/ascairn_resource)):
 
