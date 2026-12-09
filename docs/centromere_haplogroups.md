@@ -13,7 +13,7 @@ Long-read assemblies have shown that aHOR arrays vary substantially between indi
 
 ## Rare k-mers
 
-aHOR arrays are repetitive and often megabases long, so variants are hard to define against a single reference genome. ascairn instead uses rare k-mers: short sequences that occur infrequently within aHOR-haps. They often reflect substitutions or short indels inherited along centromere lineages, so the pattern of many rare k-mers shows how aHOR-haps are related.
+Although aHOR arrays are highly homogeneous, they carry subtle sequence variations inherited from common ancestral haplotypes. Because aHOR arrays vary greatly in size, it is difficult to define sequence variants on a common reference sequence, so ascairn takes an alignment-free approach based on rare k-mers: short subsequences that occur only infrequently within aHOR arrays. Rare k-mers likely reflect small sequence variations such as single-nucleotide substitutions or short indels. They can be thought of as "centromere SNPs" that mark centromere lineages ([Shiraishi et al., Cell, 2026](https://doi.org/10.1016/j.cell.2026.08.053)), and they can be observed in short reads.
 
 <div align="center">
   <img src="../image/rare_kmer_evolution.png" alt="Rare k-mer evolution in active alpha satellite HOR haplotypes" width="750">
@@ -26,8 +26,6 @@ A centromere haplogroup (aHOR-HG) is a group of aHOR-haps of one chromosome that
 <div align="center">
   <img src="../image/categorization_overview.png" alt="Rare k-mer based classification of centromere haplotypes" width="750">
 </div>
-
-Haplogroups are chromosome-specific: a chromosome 1 haplogroup and a chromosome 19 haplogroup describe different centromeres and should not be read as one genome-wide ancestry label.
 
 Although haplogroups are defined only from k-mer profiles, many of them correspond to structural features. Examples from the ascairn study are listed below; names such as D1Z7 are the locus names of the aHOR arrays.
 
